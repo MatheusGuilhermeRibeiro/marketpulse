@@ -1,0 +1,28 @@
+
+services:
+  database:
+    image: postgres:17
+    container_name: marketpulse-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: marketpulse
+      POSTGRES_USER: marketpulse_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - marketpulse_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U marketpulse_user -d marketpulse
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  marketpulse_data:
