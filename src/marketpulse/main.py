@@ -1,4 +1,7 @@
 from fastapi import FastAPI
+from marketpulse.presentation.api.routers.replenishments import (
+    router as replenishments_router,
+)
 
 app = FastAPI(
     title="Marketpulse API",
@@ -11,3 +14,5 @@ def health_check() -> dict[str, str]:
     return {"status": "healthy",
             "application": "Marketpulse",
             }
+
+app.include_router(replenishments_router)
